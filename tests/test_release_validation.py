@@ -566,7 +566,7 @@ class ReleaseValidationTests(unittest.TestCase):
                     "open_tax_check-1.0.0/src/open_tax_check/source_paths.py",
                     "open_tax_check-1.0.0/src/open_tax_check/tax_packs/"
                     "vat-cn-2023-2026.prototype.json",
-                    "open_tax_check-1.0.0/skills/open-tax-check/references/"
+                    "open_tax_check-1.0.0/skills/open-tax-check/references/cn/"
                     "host-integrations.md",
                     "open_tax_check-1.0.0/tests/fixtures/structured_documents/financial-statement.json",
                     "open_tax_check-1.0.0/tests/fixtures/structured_documents/tax-return.json",
@@ -599,7 +599,7 @@ class ReleaseValidationTests(unittest.TestCase):
             "src/open_tax_check/structured_document_providers.py",
             "src/open_tax_check/source_paths.py",
             "src/open_tax_check/tax_packs/vat-cn-2023-2026.prototype.json",
-            "skills/open-tax-check/references/host-integrations.md",
+            "skills/open-tax-check/references/cn/host-integrations.md",
             "scripts/replay_external_providers.py",
             "scripts/replay_host_integrations.py",
             "scripts/validate_installed_wheel.py",
@@ -647,7 +647,7 @@ class ReleaseValidationTests(unittest.TestCase):
     def test_require_distributions_rejects_missing_evidence_delivery_contracts(self):
         required_wheel_member = "open_tax_check/evidence_bundle.py"
         required_sdist_document = (
-            "skills/open-tax-check/references/host-integrations.md"
+            "skills/open-tax-check/references/cn/host-integrations.md"
         )
         archived_sdist_document = (
             "open_tax_check-1.0.0/" + required_sdist_document
@@ -746,7 +746,7 @@ class ReleaseValidationTests(unittest.TestCase):
                     "open_tax_check-1.0.0/src/open_tax_check/structured_document_providers.py",
                     "open_tax_check-1.0.0/src/open_tax_check/source_paths.py",
                     required_sdist_member,
-                    "open_tax_check-1.0.0/skills/open-tax-check/references/"
+                    "open_tax_check-1.0.0/skills/open-tax-check/references/cn/"
                     "host-integrations.md",
                     "open_tax_check-1.0.0/tests/fixtures/structured_documents/financial-statement.json",
                     "open_tax_check-1.0.0/tests/fixtures/structured_documents/tax-return.json",
@@ -788,7 +788,7 @@ class ReleaseValidationTests(unittest.TestCase):
                     "open_tax_check-1.0.0/src/open_tax_check/structured_documents.py",
                     "open_tax_check-1.0.0/src/open_tax_check/structured_document_providers.py",
                     "open_tax_check-1.0.0/src/open_tax_check/source_paths.py",
-                    "open_tax_check-1.0.0/skills/open-tax-check/references/"
+                    "open_tax_check-1.0.0/skills/open-tax-check/references/cn/"
                     "host-integrations.md",
                     "open_tax_check-1.0.0/tests/fixtures/structured_documents/financial-statement.json",
                     "open_tax_check-1.0.0/tests/fixtures/structured_documents/tax-return.json",

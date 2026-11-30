@@ -5,12 +5,12 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "open-tax-check"
 dynamic = ["version"]
-description = "Open-source AI-assisted tax health check for Chinese enterprises"
+description = "Open-source AI-assisted corporate tax health check for Chinese mainland and Hong Kong enterprises"
 readme = "README.md"
 requires-python = ">=3.11,<3.14"
 license = "Apache-2.0"
 authors = [{name = "MasterBenC"}]
-keywords = ["tax", "china", "audit", "risk", "agent-skill"]
+keywords = ["tax", "china", "hong-kong", "audit", "risk", "agent-skill"]
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Programming Language :: Python :: 3",

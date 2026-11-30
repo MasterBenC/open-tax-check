@@ -51,7 +51,7 @@ def assert_changelog_tracks_current_release(test_case, text):
 
 def assert_readme_phase_scope(test_case, text):
     scope = current_release_scope(text)
-    test_case.assertIn("当前包版本为 **OpenTaxCheck v1.2.0**", scope)
+    test_case.assertIn("当前开发版本为 **OpenTaxCheck v2.0.0**", scope)
     test_case.assertIn("v1.0.0", scope)
     test_case.assertIn("Windows、macOS、Linux", scope)
     test_case.assertIn("未发布的客户报告 v3", scope)
@@ -154,7 +154,7 @@ class PublicRepositoryContractTests(unittest.TestCase):
         self.assertIn("微信：PosterNote；添加时请备注 GitHub。", text)
         self.assertIn("请勿通过 GitHub Issue、Discussion 或微信发送未经脱敏的客户资料。", text)
         current_scope = current_release_scope(text)
-        self.assertIn("OpenTaxCheck v1.2.0", current_scope)
+        self.assertIn("OpenTaxCheck v2.0.0", current_scope)
         self.assertIn("CSV 和已确认映射的 Excel", current_scope)
         self.assertIn("`.xlsx`、`.xlsm`、`.xls`", current_scope)
         self.assertIn(LOCAL_OCR_SCOPE_SENTENCE, current_scope)
@@ -261,7 +261,7 @@ class PublicRepositoryContractTests(unittest.TestCase):
 
     def test_host_contract_names_all_supported_ecosystems_and_common_bundle_fields(self):
         text = (
-            ROOT / "skills/open-tax-check/references/host-integrations.md"
+            ROOT / "skills/open-tax-check/references/cn/host-integrations.md"
         ).read_text(encoding="utf-8")
 
         for host in (
@@ -287,7 +287,7 @@ class PublicRepositoryContractTests(unittest.TestCase):
 
     def test_host_contract_documents_case_delivery_and_customer_statement_boundary(self):
         text = (
-            ROOT / "skills/open-tax-check/references/host-integrations.md"
+            ROOT / "skills/open-tax-check/references/cn/host-integrations.md"
         ).read_text(encoding="utf-8")
         for value in (
             "case-delivery",

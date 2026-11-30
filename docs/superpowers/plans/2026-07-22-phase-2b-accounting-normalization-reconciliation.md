@@ -650,8 +650,8 @@ git commit -m "feat: integrate Excel normalization pipeline"
 - Modify: `docs/roadmap.md`
 - Modify: `CHANGELOG.md`
 - Modify: `skills/open-tax-check/SKILL.md`
-- Modify: `skills/open-tax-check/references/canonical-schema.md`
-- Modify: `skills/open-tax-check/references/methodology.md`
+- Modify: `skills/open-tax-check/references/cn/canonical-schema.md`
+- Modify: `skills/open-tax-check/references/cn/methodology.md`
 - Modify: `examples/fictional-company/README.md`
 - Modify: `scripts/run_fictional_example.py`
 - Modify: `tests/test_fictional_example.py`

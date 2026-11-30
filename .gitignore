@@ -1,6 +1,5 @@
 .worktrees/
-.superpowers/sdd/
-.superpowers/brainstorm/
+.superpowers/
 __pycache__/
 *.py[cod]
 *.egg-info/

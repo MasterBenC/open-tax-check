@@ -314,7 +314,7 @@ git commit -m "feat: add skill installation self-test"
 - Modify: `MANIFEST.in`
 - Modify: `pyproject.toml`
 - Modify: `README.md`
-- Modify: `skills/open-tax-check/references/host-integrations.md`
+- Modify: `skills/open-tax-check/references/cn/host-integrations.md`
 - Modify: `CHANGELOG.md`
 
 **Interfaces:**
@@ -362,7 +362,7 @@ Expected: PASS.
 - [ ] **Step 6: Commit**
 
 ```bash
-git add scripts/validate_release.py tests/test_release_validation.py tests/test_package_contract.py MANIFEST.in pyproject.toml README.md skills/open-tax-check/references/host-integrations.md CHANGELOG.md
+git add scripts/validate_release.py tests/test_release_validation.py tests/test_package_contract.py MANIFEST.in pyproject.toml README.md skills/open-tax-check/references/cn/host-integrations.md CHANGELOG.md
 git commit -m "build: validate multi-store skill release"
 ```
 

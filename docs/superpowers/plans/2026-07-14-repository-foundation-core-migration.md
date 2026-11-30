@@ -522,9 +522,9 @@ git commit -m "feat: migrate resumable CSV screening pipeline"
 - Create: `skills/open-tax-check/SKILL.md`
 - Create: `skills/open-tax-check/agents/openai.yaml`
 - Create: `skills/open-tax-check/scripts/opentaxcheck.py`
-- Create: `skills/open-tax-check/references/canonical-schema.md`
-- Create: `skills/open-tax-check/references/methodology.md`
-- Create: `skills/open-tax-check/references/rule-catalog.md`
+- Create: `skills/open-tax-check/references/cn/canonical-schema.md`
+- Create: `skills/open-tax-check/references/cn/methodology.md`
+- Create: `skills/open-tax-check/references/cn/rule-catalog.md`
 - Create: `tests/test_skill_contract.py`
 
 **Interfaces:**

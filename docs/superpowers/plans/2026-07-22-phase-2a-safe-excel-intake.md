@@ -698,8 +698,8 @@ git commit -m "feat: add source-bound sheet review"
 - Modify: `docs/roadmap.md`
 - Modify: `CHANGELOG.md`
 - Modify: `skills/open-tax-check/SKILL.md`
-- Modify: `skills/open-tax-check/references/canonical-schema.md`
-- Modify: `skills/open-tax-check/references/methodology.md`
+- Modify: `skills/open-tax-check/references/cn/canonical-schema.md`
+- Modify: `skills/open-tax-check/references/cn/methodology.md`
 - Modify: `tests/test_public_repo_contract.py`
 - Modify: `tests/test_skill_contract.py`
 - Modify: `examples/fictional-company/README.md`

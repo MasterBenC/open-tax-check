@@ -417,7 +417,7 @@ git commit -m "feat: make PDF the only customer report output"
 - Modify: `tests/test_release_validation.py`
 - Modify: `README.md`
 - Modify: `skills/open-tax-check/SKILL.md`
-- Modify: `skills/open-tax-check/references/host-integrations.md`
+- Modify: `skills/open-tax-check/references/cn/host-integrations.md`
 
 **Interfaces:**
 - Consumes: built wheel/sdist and an installed Playwright Chromium runtime.
@@ -467,7 +467,7 @@ Expected: all commands PASS with the report assets loaded from the installed whe
 - [ ] **Step 7: Commit**
 
 ```powershell
-git add README.md skills/open-tax-check/SKILL.md skills/open-tax-check/references/host-integrations.md scripts/validate_release.py scripts/validate_installed_wheel.py tests/test_release_validation.py
+git add README.md skills/open-tax-check/SKILL.md skills/open-tax-check/references/cn/host-integrations.md scripts/validate_release.py scripts/validate_installed_wheel.py tests/test_release_validation.py
 git commit -m "build: validate installed PDF report runtime"
 ```
 

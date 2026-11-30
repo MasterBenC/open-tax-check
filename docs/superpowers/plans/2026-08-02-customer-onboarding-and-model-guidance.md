@@ -146,10 +146,10 @@ git commit -m "feat: expose progressive customer intake"
 ### Task 3: Add Model Guidance and Rewrite the Skill Entry Flow
 
 **Files:**
-- Create: `skills/open-tax-check/references/model-recommendations.md`
+- Create: `skills/open-tax-check/references/cn/model-recommendations.md`
 - Modify: `skills/open-tax-check/SKILL.md`
-- Modify: `skills/open-tax-check/references/host-integrations.md`
-- Modify: `skills/open-tax-check/references/methodology.md`
+- Modify: `skills/open-tax-check/references/cn/host-integrations.md`
+- Modify: `skills/open-tax-check/references/cn/methodology.md`
 - Modify: `tests/test_skill_contract.py`
 
 **Interfaces:**
@@ -160,7 +160,7 @@ git commit -m "feat: expose progressive customer intake"
 ```python
 def test_skill_contains_opening_model_and_handoff_contracts():
     skill = SKILL.read_text(encoding="utf-8")
-    models = (SKILL / "references/model-recommendations.md").read_text(encoding="utf-8")
+    models = (SKILL / "references/cn/model-recommendations.md").read_text(encoding="utf-8")
     assert "税务健康检查 AI 智能体" in skill
     assert "资料不需要一次准备齐" in skill
     assert "case-guide" in skill and "case-start" in skill
@@ -186,7 +186,7 @@ Run: `python -m pytest tests/test_skill_contract.py tests/test_host_replays.py -
 Expected: PASS.
 
 ```bash
-git add skills/open-tax-check/SKILL.md skills/open-tax-check/references/model-recommendations.md skills/open-tax-check/references/host-integrations.md skills/open-tax-check/references/methodology.md tests/test_skill_contract.py
+git add skills/open-tax-check/SKILL.md skills/open-tax-check/references/cn/model-recommendations.md skills/open-tax-check/references/cn/host-integrations.md skills/open-tax-check/references/cn/methodology.md tests/test_skill_contract.py
 git commit -m "docs: add customer-first skill guidance"
 ```
 

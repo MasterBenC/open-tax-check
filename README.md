@@ -1,6 +1,6 @@
 # OpenTaxCheck｜开源税务健康检查
 
-OpenTaxCheck 将确定性的 Python 税务规则引擎和宿主 AI 税务项目助理结合起来，用于中国企业税务健康自查。宿主 AI 负责理解资料、向客户追问和解释结果；Python 负责来源绑定、金额、期间、勾稽、规则、状态和交付。报告不以税务专业人员批准为生成条件，但不替代涉税鉴证、专业税务意见或纳税申报结论。
+OpenTaxCheck 将确定性的 Python 税务规则引擎和宿主 AI 税务项目助理结合起来，用于中国内地企业和香港公司的**对公**税务健康自查。宿主 AI 负责理解资料、向客户追问和解释结果；Python 负责来源绑定、金额、期间、勾稽、规则、状态和交付。报告不以税务专业人员批准为生成条件，但不替代涉税鉴证、专业税务意见或纳税申报结论。个人港美股券商流水、个人境外 FIFO、香港薪俸税和个人 CRS 补税不属于本项目范围，请转交 `crs-report-generator`。
 
 ## 一句话安装指令
 
@@ -19,8 +19,11 @@ python -m playwright install chromium
 
 ## 当前版本范围
 
-当前包版本为 **OpenTaxCheck v1.2.0**；此前的 `v1.0.0`、`v1.1.0` 已通过 GitHub Tag/Release 公开发布。v1.1.0 起的远端 CI 已在 Windows、macOS、Linux 与 Python 3.11–3.13 组合上通过：
+当前开发版本为 **OpenTaxCheck v2.0.0**（中港对公双法域）；此前的 `v1.0.0`、`v1.1.0`、`v1.2.0` 已通过 GitHub Tag/Release 公开发布。v1.1.0 起的远端 CI 已在 Windows、macOS、Linux 与 Python 3.11–3.13 组合上通过：
 
+- 香港对公引擎覆盖利得税两级制、FSIE、中港股息 DTA、企业 CRS 分类、2027 年 AEOI 登记提醒和 2025/26 一次性宽减；
+- 新增 `hk-check` 子命令，输入结构化 JSON，输出客户可读的中文风险报告；
+- 中国内地企业体检的既有 Python API、CSV/Excel 流程、JSON 字段和单元测试保持兼容；
 - `.xlsx`、`.xlsm`、`.xls` 可进入安全盘点层，程序会记录文件哈希、工作表结构、有限表头信号、候选角色、公式/合并/隐藏信息和资料覆盖矩阵；
 - 唯一、可见、高置信且不含隐藏数据的工作表才可自动选择；其他情况进入 `needs_sheet_selection`，由复核人运行 `select-sheet`；
 - 隐藏工作表不得自动选择；选择含隐藏数据的工作表时，隐藏行必须明确选择 `include` 或 `exclude`；
@@ -53,6 +56,54 @@ Excel 映射提案在明确执行 `confirm-mapping` 前始终不生效。未经�
 场景命中不等于税种适用；AI 智能体不得替客户确认经营事实，只能展示问题、整理客户原话和证据。六个英文内部值是接口状态码：`executed_clear`=已执行且未见异常、`executed_risk`=已执行需关注、`awaiting_evidence`=待补资料、`received_unparsed`=已收到待解析、`not_applicable`=不适用、`not_performed`=未执行；宿主只展示中文字段/文案，不直接展示代码。待补资料、已收到待解析和未执行均不计入已执行或已通过，当前资料下未发现异常也不表示无税务风险。
 
 第一版场景地图关联五个固定交叉核对 ID：`BOOK-FS-REV-001`、`FS-VAT-SALES-001`、`BOOK-VAT-OUTPUT-001`、`FS-CIT-REV-PROFIT-001`、`BOOK-CIT-BE-001`。外部清单中的未核验条目只能作为询问型候选；100+ 清单不能自动变成税种适用、税率、风险或结论，文档不声称已覆盖 100+ 自动规则。升级 OpenTaxCheck 包可获得新版场景目录和已核验规则，历史交付保持只读。
+
+## 香港对公税务体检（`hk-check`）
+
+香港侧是独立的确定性引擎，位于 `src/open_tax_check/hk/`，只使用 Python 标准库，金额和比例统一用 `decimal.Decimal`，不接受 `float` 计算税额。它覆盖利得税两级制、关连实体唯一提名、2025/26 一次性宽减、FSIE 各类收入、中港股息 DTA 和企业 CRS 分类。
+
+输入 JSON 使用字符串金额，避免二进制浮点误差；`profits_tax`、`fsie`、`dta`、`crs` 至少提供一项：
+
+```json
+{
+  "company_name": "示例香港贸易有限公司",
+  "profits_tax": {
+    "entity_type": "corporation",
+    "assessable_profits_hkd": "3000000",
+    "has_connected_entities": true,
+    "elected_two_tiered": true,
+    "group_nomination_confirmed": false,
+    "apply_2025_26_reduction": true
+  },
+  "fsie": {
+    "is_mne_entity": true,
+    "items": [
+      {
+        "income_type": "interest",
+        "received_in_hk": true,
+        "meets_economic_substance": false
+      }
+    ]
+  },
+  "dta": {
+    "shareholding_percentage": "25",
+    "has_valid_cor": true,
+    "has_business_substance": true,
+    "third_party_redistribution_ratio": "0",
+    "dividend_amount": "1000000"
+  },
+  "crs": {
+    "primary_business_type": "trading",
+    "passive_income_ratio": "20",
+    "passive_assets_ratio": "30"
+  }
+}
+```
+
+```powershell
+opentaxcheck hk-check --input .\hk-request.json
+```
+
+输出为中文结构化 JSON，包含利得税、FSIE、DTA 和 CRS 分节、风险等级、判断说明和建议动作。香港报告只覆盖对公事项，个人薪俸税、个人境外券商流水、个人 FIFO 和个人 CRS 补税应转交 `crs-report-generator`。
 
 ## 快速开始
 
@@ -258,7 +309,7 @@ from open_tax_check.tax_reporting import write_tax_health_report, write_tax_heal
 
 全国 20 个税费项目的 2023–2026 年适用性筛查规则包已经随版本内置，并且每项至少具备一条受控正式计算路径；这不等于已经覆盖每个税目、优惠和特殊计税情形。正式计算包括增值税的一般计税 13%/9%/6% 和符合条件的小规模 1% 路径，以及印花税、契税、房产税常见路径、城市维护建设税、教育费附加、地方教育附加、车辆购置税、车船税、船舶吨税、耕地占用税、城镇土地使用税、资源税、环境保护税、关税、消费税单一组成、土地增值税客户确认档次、烟叶税、企业所得税常见路径和居民个人综合所得年度汇算。个人所得税年度综合所得路径根据客户确认的应纳税所得额自动选择3%–45%法定档位和速算扣除数；经营所得、非居民、股息红利、财产所得和奖金单独计税等路径不会混用。增值税按 2026 年《增值税法》施行日分段，并要求客户确认不含税销售额、允许抵扣进项税额和税率路径；小规模路径禁止填入进项抵扣额。房产税只在地方减除幅度和计征方式已有证据时，按确认的房产余值1.2%或租金收入12%计算。车辆购置税按客户确认的法定计税价格乘 10%，烟叶税按实际支付价款总额乘 20%；免税、减税或特殊计税情形不会自动套用。印花税按 2023-08-28 证券交易税率调整分段；契税接受客户确认的省级具体税率并强制校验 3%–5% 法定幅度；附加税费以客户确认的实际增值税、消费税计征基础计算；小型微利企业路径强制校验 300 万元应纳税所得额上限。车船税、船舶吨税、耕地占用税、城镇土地使用税和环境保护税采用“计税数量×适用单位税额”，但只有客户已按同一税目、计税单位、期间和减免口径确认数量、单位税额、分类说明及证据时才计算。资源税和关税支持客户确认的单一从价或单一从量计算；关税按 2024-12-01《关税法》施行日分段。消费税只覆盖已拆分的单一从价或单一从量组成，复合计税须分别核对；土地增值税由客户提供增值额、增值率档次和速算扣除额，程序绑定四档法定税率但不替客户判定清算事实。程序和 AI 不会自动选择地方税额、产品税目、土地增值税档次、税则号列、原产地或税率。优惠、非居民、核定征收、复合计征、预征清算和贸易救济税等路径仍不完整。客户不需要单独安装规则包，升级 OpenTaxCheck 包即可获得新版官方规则包。规则包之外的第三方内容不会自动信任。
 
-宿主 Agent 接入见 [七生态接入契约](skills/open-tax-check/references/host-integrations.md)。Python 核心同时提供 `build_agent_question_tasks`、`task_payload` 和 `confirmation_from_task`，用于把缺口问题交给客户宿主 Agent 对话，再把结构化确认交回确定性核心。该契约覆盖 Codex、Hermes、WorkBuddy、扣子、Qoder、Claude Code 和 OpenClaw 的共同业务字段，但不声明平台认证，也未实现 MCP/HTTP 部署、认证或租户隔离。
+宿主 Agent 接入见 [七生态接入契约](skills/open-tax-check/references/cn/host-integrations.md)。Python 核心同时提供 `build_agent_question_tasks`、`task_payload` 和 `confirmation_from_task`，用于把缺口问题交给客户宿主 Agent 对话，再把结构化确认交回确定性核心。该契约覆盖 Codex、Hermes、WorkBuddy、扣子、Qoder、Claude Code 和 OpenClaw 的共同业务字段，但不声明平台认证，也未实现 MCP/HTTP 部署、认证或租户隔离。
 
 维护者可以在无网络、无客户资料的环境中重放 provider 和七宿主合同：
 

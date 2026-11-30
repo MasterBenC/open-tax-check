@@ -43,7 +43,7 @@
 - Modify `tests/test_release_validation.py`: require the new module and evidence-bundle documentation in release artifacts.
 - Create `tests/fixtures/evidence_bundle/confirmed-vat-summary.txt`: small fictional evidence used by the real end-to-end bundle case.
 - Modify `README.md`: document local usage, default exclusion of originals, stable outputs, and limitations.
-- Modify `skills/open-tax-check/references/host-integrations.md`: document the common delivery envelope and upload authorization boundary.
+- Modify `skills/open-tax-check/references/cn/host-integrations.md`: document the common delivery envelope and upload authorization boundary.
 - Modify `docs/roadmap.md`: record verified evidence bundles as complete only after the complete verification task passes.
 
 ---
@@ -1506,7 +1506,7 @@ git commit -m "feat: add common evidence delivery envelope"
 
 **Files:**
 - Modify: `README.md`
-- Modify: `skills/open-tax-check/references/host-integrations.md`
+- Modify: `skills/open-tax-check/references/cn/host-integrations.md`
 - Modify: `docs/roadmap.md`
 - Modify: `tests/test_public_repo_contract.py`
 - Modify: `tests/test_release_validation.py`
@@ -1547,7 +1547,7 @@ Add release assertions that the wheel contains the Python module and the sdist c
 wheel_required = {"open_tax_check/evidence_bundle.py"}
 sdist_required_suffixes = {
     "src/open_tax_check/evidence_bundle.py",
-    "skills/open-tax-check/references/host-integrations.md",
+    "skills/open-tax-check/references/cn/host-integrations.md",
 }
 ```
 
@@ -1592,7 +1592,7 @@ Expected: PASS.
 - [ ] **Step 5: Commit public documentation**
 
 ```powershell
-git add README.md skills/open-tax-check/references/host-integrations.md docs/roadmap.md tests/test_public_repo_contract.py tests/test_release_validation.py
+git add README.md skills/open-tax-check/references/cn/host-integrations.md docs/roadmap.md tests/test_public_repo_contract.py tests/test_release_validation.py
 git commit -m "docs: document verified evidence bundle delivery"
 ```
 
@@ -1757,7 +1757,7 @@ Run:
 git status --short
 git diff --check
 git diff --stat
-rg -n "NotImplementedError|hidden reasoning|confirmed_by|confirmed_at" src/open_tax_check/evidence_bundle.py README.md skills/open-tax-check/references/host-integrations.md
+rg -n "NotImplementedError|hidden reasoning|confirmed_by|confirmed_at" src/open_tax_check/evidence_bundle.py README.md skills/open-tax-check/references/cn/host-integrations.md
 ```
 
 Expected:

@@ -515,7 +515,7 @@ git commit -m "feat: report statutory stamp tax calculations"
 - Modify: `docs/calculation-packs.md`
 - Modify: `docs/roadmap.md`
 - Modify: `skills/open-tax-check/SKILL.md`
-- Modify: `skills/open-tax-check/references/methodology.md`
+- Modify: `skills/open-tax-check/references/cn/methodology.md`
 - Modify: `scripts/validate_release.py`
 - Test: `tests/test_public_repo_contract.py`
 - Test: `tests/test_release_validation.py`
