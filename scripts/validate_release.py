@@ -48,7 +48,7 @@ REQUIRED_SDIST_MEMBER_SUFFIXES = {
     "src/open_tax_check/report_assets/report.css",
     REPORT_FONT_PATH.as_posix(),
     "src/open_tax_check/report_assets/fonts/OFL.txt",
-    "skills/open-tax-check/references/host-integrations.md",
+    "skills/open-tax-check/references/cn/host-integrations.md",
     "scripts/replay_external_providers.py",
     "scripts/replay_host_integrations.py",
     "scripts/validate_installed_wheel.py",

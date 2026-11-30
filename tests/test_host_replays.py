@@ -24,9 +24,11 @@ def test_unsafe_host_replay_fixtures_use_the_host_message_schema():
 
 def _package_root(tmp_path):
     root = tmp_path / "skill"
-    (root / "references").mkdir(parents=True)
+    (root / "references" / "cn").mkdir(parents=True)
     (root / "SKILL.md").write_text("# Tax health check\n", encoding="utf-8")
-    (root / "references" / "host-integrations.md").write_text("contract\n", encoding="utf-8")
+    (root / "references" / "cn" / "host-integrations.md").write_text(
+        "contract\n", encoding="utf-8"
+    )
     return root
 
 

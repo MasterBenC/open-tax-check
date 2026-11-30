@@ -37,7 +37,7 @@
 - `tests/test_tax_prompts.py`: fact-catalog validation and packaged loading.
 - `tests/test_builtin_tax_screening_catalog.py`: complete 20-item coverage, source, period, and scenario matrix.
 - `tests/test_tax_models.py`, `tests/test_tax_registry.py`, `tests/test_tax_screening.py`, `tests/test_tax_health.py`, `tests/test_tax_health_reporting.py`: focused contract and behavior tests.
-- `skills/open-tax-check/SKILL.md` and `skills/open-tax-check/references/host-integrations.md`: universal Agent behavior and host routing.
+- `skills/open-tax-check/SKILL.md` and `skills/open-tax-check/references/cn/host-integrations.md`: universal Agent behavior and host routing.
 - `README.md`, `DISCLAIMER.md`, `docs/roadmap.md`: truthful public scope.
 
 ---
@@ -757,8 +757,8 @@ git commit -m "feat: complete national all-tax screening packs"
 
 **Files:**
 - Modify: `skills/open-tax-check/SKILL.md`
-- Create: `skills/open-tax-check/references/host-integrations.md`
-- Modify: `skills/open-tax-check/references/rule-catalog.md`
+- Create: `skills/open-tax-check/references/cn/host-integrations.md`
+- Modify: `skills/open-tax-check/references/cn/rule-catalog.md`
 - Create: `tests/fixtures/tax-health-host-contract.json`
 - Modify: `README.md`
 - Modify: `tests/test_skill_contract.py`

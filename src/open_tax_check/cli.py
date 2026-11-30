@@ -31,6 +31,7 @@ from .evidence_bundle import (
     validate_request_confirmation_evidence,
     verify_evidence_manifest,
 )
+from .hk.report import HkReportError, build_hk_corporate_report
 from .local_ocr import LocalOcrProvider
 from .ocr_runtime import OcrDependencyError, prepare_ocr_models
 from .pipeline import inspect_case, run_case
@@ -81,6 +82,7 @@ _EVIDENCE_ERROR_CODES = frozenset({
 _STRUCTURED_KINDS = frozenset({"financial-statement", "tax-return"})
 _SOURCE_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$")
 _STRUCTURED_JSON_LIMIT = 20 * 1024 * 1024
+_HK_JSON_LIMIT = 5 * 1024 * 1024
 
 
 def _configure_utf8_output() -> None:
@@ -318,6 +320,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
     delivery_parser.add_argument("--case", required=True, type=Path)
     delivery_parser.add_argument("--include-evidence-files", action="store_true")
+    hk_parser = subparsers.add_parser(
+        "hk-check",
+        help="Run the Hong Kong corporate tax and compliance check",
+    )
+    hk_parser.add_argument("--input", required=True, type=Path)
     return parser
 
 
@@ -878,6 +885,28 @@ def main() -> int:
             "pdf_path": str(pdf_path),
             **evidence_bundle_delivery_payload(bundle),
         }, ensure_ascii=False))
+        return 0
+    if args.command == "hk-check":
+        try:
+            raw = args.input.read_bytes()
+            if len(raw) > _HK_JSON_LIMIT:
+                raise HkReportError("输入 JSON 超过 5 MB 限制")
+            report = build_hk_corporate_report(json.loads(raw.decode("utf-8-sig")))
+        except HkReportError as error:
+            print(json.dumps({"状态": "失败", "错误": str(error)}, ensure_ascii=False))
+            return 4
+        except (OSError, UnicodeError, json.JSONDecodeError):
+            print(
+                json.dumps(
+                    {"状态": "失败", "错误": "无法读取或解析输入 JSON"},
+                    ensure_ascii=False,
+                )
+            )
+            return 4
+        except ValueError as error:
+            print(json.dumps({"状态": "失败", "错误": str(error)}, ensure_ascii=False))
+            return 4
+        print(json.dumps(report, ensure_ascii=False, indent=2))
         return 0
     return 2
 

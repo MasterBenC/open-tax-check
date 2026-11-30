@@ -156,7 +156,10 @@ def _replay_one(
             "failed", "not_run", "pending", "not_run", "not_run",
             ("layout_validation_failed",),
         )
-    required = (target / "SKILL.md", target / "references" / "host-integrations.md")
+    required = (
+        target / "SKILL.md",
+        target / "references" / "cn" / "host-integrations.md",
+    )
     if not all(path.is_file() for path in required):
         return HostReplayResult(
             host, slug, install_target, discovery_marker,

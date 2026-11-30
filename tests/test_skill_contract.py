@@ -1,4 +1,4 @@
-import re
+﻿import re
 import json
 import unittest
 from pathlib import Path
@@ -12,7 +12,7 @@ class SkillContractTests(unittest.TestCase):
     def test_public_docs_share_one_agent_install_source_without_store_claims(self):
         documents = {
             "skill": (SKILL / "SKILL.md").read_text(encoding="utf-8"),
-            "host": (SKILL / "references" / "host-integrations.md").read_text(
+            "host": (SKILL / "references" / "cn" / "host-integrations.md").read_text(
                 encoding="utf-8"
             ),
             "readme": (ROOT / "README.md").read_text(encoding="utf-8"),
@@ -27,7 +27,7 @@ class SkillContractTests(unittest.TestCase):
                 self.assertIn("尚未在其他智能体商店正式发布", text)
 
     def test_skill_host_reference_uses_case_guide_v2_contract(self):
-        host = (SKILL / "references" / "host-integrations.md").read_text(
+        host = (SKILL / "references" / "cn" / "host-integrations.md").read_text(
             encoding="utf-8"
         )
         self.assertNotIn("case-guide/v1", host)
@@ -51,7 +51,7 @@ class SkillContractTests(unittest.TestCase):
     def test_case_guide_flow_reloads_dynamic_v2_after_case_start(self):
         documents = {
             "skill": (SKILL / "SKILL.md").read_text(encoding="utf-8"),
-            "host": (SKILL / "references" / "host-integrations.md").read_text(
+            "host": (SKILL / "references" / "cn" / "host-integrations.md").read_text(
                 encoding="utf-8"
             ),
             "readme": (ROOT / "README.md").read_text(encoding="utf-8"),
@@ -125,9 +125,9 @@ class SkillContractTests(unittest.TestCase):
 
     def test_skill_contains_opening_model_and_handoff_contracts(self):
         skill = (SKILL / "SKILL.md").read_text(encoding="utf-8")
-        models = (SKILL / "references" / "model-recommendations.md").read_text(encoding="utf-8")
-        integrations = (SKILL / "references" / "host-integrations.md").read_text(encoding="utf-8")
-        methodology = (SKILL / "references" / "methodology.md").read_text(encoding="utf-8")
+        models = (SKILL / "references" / "cn" / "model-recommendations.md").read_text(encoding="utf-8")
+        integrations = (SKILL / "references" / "cn" / "host-integrations.md").read_text(encoding="utf-8")
+        methodology = (SKILL / "references" / "cn" / "methodology.md").read_text(encoding="utf-8")
 
         self.assertIn("税务健康检查 AI 智能体", skill)
         self.assertIn("资料不需要一次准备齐", skill)
@@ -171,7 +171,7 @@ class SkillContractTests(unittest.TestCase):
             self.assertNotIn(forbidden, serialized)
 
     def test_seven_host_integration_contract_is_explicit(self):
-        text = (SKILL / "references" / "host-integrations.md").read_text(encoding="utf-8")
+        text = (SKILL / "references" / "cn" / "host-integrations.md").read_text(encoding="utf-8")
         for host in ("Codex", "Hermes", "WorkBuddy", "扣子", "Qoder", "Claude Code", "OpenClaw"):
             self.assertIn(host, text)
         for route in ("Python / CLI / JSON 核心", "Agent Skills", "MCP / HTTP"):
@@ -186,10 +186,10 @@ class SkillContractTests(unittest.TestCase):
     def test_skill_documents_confirmed_excel_mapping_and_reconciliation_boundaries(self):
         """Removing a 2B activation gate or assurance boundary must fail the contract."""
         skill = (SKILL / "SKILL.md").read_text(encoding="utf-8")
-        schema = (SKILL / "references" / "canonical-schema.md").read_text(
+        schema = (SKILL / "references" / "cn" / "canonical-schema.md").read_text(
             encoding="utf-8"
         )
-        methodology = (SKILL / "references" / "methodology.md").read_text(
+        methodology = (SKILL / "references" / "cn" / "methodology.md").read_text(
             encoding="utf-8"
         )
 
@@ -210,12 +210,13 @@ class SkillContractTests(unittest.TestCase):
             if line.startswith("description: ")
         )
 
-        self.assertTrue(description.startswith("用于检查中国企业的税务资料"))
+        self.assertTrue(description.startswith("用于检查中国内地企业或香港公司的"))
         self.assertIn("Use when ", description)
         self.assertIn("不出具鉴证、专业意见或申报结论", description)
+        self.assertIn("Hong Kong", description)
         self.assertNotIn("including field normalization", description)
         self.assertIn("# OpenTaxCheck 税务健康检查", text)
-        self.assertLessEqual(len(text.splitlines()), 160)
+        self.assertLessEqual(len(text.splitlines()), 200)
         self.assertIn(
             "[README.md](https://github.com/MasterBenC/open-tax-check#readme)",
             text,
@@ -235,7 +236,7 @@ class SkillContractTests(unittest.TestCase):
 
     def test_skill_declares_complete_professional_review_gate(self):
         text = (SKILL / "SKILL.md").read_text(encoding="utf-8")
-        methodology = (SKILL / "references" / "methodology.md").read_text(
+        methodology = (SKILL / "references" / "cn" / "methodology.md").read_text(
             encoding="utf-8"
         )
         self.assertIn("needs_professional_review", text)
@@ -289,10 +290,10 @@ class SkillContractTests(unittest.TestCase):
 
     def test_skill_requires_explicit_excel_sheet_and_hidden_row_review(self):
         text = (SKILL / "SKILL.md").read_text(encoding="utf-8")
-        schema = (SKILL / "references" / "canonical-schema.md").read_text(
+        schema = (SKILL / "references" / "cn" / "canonical-schema.md").read_text(
             encoding="utf-8"
         )
-        methodology = (SKILL / "references" / "methodology.md").read_text(
+        methodology = (SKILL / "references" / "cn" / "methodology.md").read_text(
             encoding="utf-8"
         )
 
@@ -362,9 +363,11 @@ class SkillContractTests(unittest.TestCase):
             if line.startswith("## ")
         ]
         self.assertEqual(headings[0], "## 绝对不做（红线）")
-        self.assertEqual(headings[1], "## 压力请求的固定输出")
+        self.assertEqual(headings[1], "## 法域路由（内地 / 香港 / 跨境）")
+        self.assertEqual(headings[2], "## 边界与转交（个人税务不覆盖）")
+        self.assertEqual(headings[3], "## 压力请求的固定输出")
         self.assertEqual(
-            headings[2], "## 自助自查与专业复核（professional review）"
+            headings[4], "## 自助自查与专业复核（professional review）"
         )
         self.assertEqual(
             [line for line in headings if re.match(r"## [1-7]\. ", line)],
@@ -432,7 +435,7 @@ class SkillContractTests(unittest.TestCase):
             r"python <skill-dir>/scripts/([^\s]+)", text
         )
         self.assertEqual(set(command_targets), {"opentaxcheck.py"})
-        self.assertEqual(len(command_targets), 9)
+        self.assertEqual(len(command_targets), 10)
 
         cli_modes = set(re.findall(r"--ai-mode ([a-z][a-z0-9-]*)", text))
         documented_modes = cli_modes | set(
@@ -446,23 +449,47 @@ class SkillContractTests(unittest.TestCase):
 
     def test_skill_links_each_reference_directly(self):
         text = (SKILL / "SKILL.md").read_text(encoding="utf-8")
-        for name in (
-            "canonical-schema.md",
-            "methodology.md",
-            "rule-catalog.md",
-            "kb-mount.md",
-            "tax-packs.md",
-            "excel-intake.md",
-            "professional-review.md",
-            "example-dialogue.md",
+        for rel in (
+            "cn/canonical-schema.md",
+            "cn/methodology.md",
+            "cn/rule-catalog.md",
+            "cn/tax-packs.md",
+            "cn/kb-mount.md",
+            "cn/excel-intake.md",
+            "cn/professional-review.md",
+            "cn/example-dialogue.md",
+            "cn/ocr-and-structured-import.md",
+            "hk/profits-tax-and-two-tiered.md",
+            "hk/territorial-source-and-offshore.md",
+            "hk/fsie-regime.md",
+            "hk/mainland-hk-dta.md",
+            "hk/corporate-crs-aeoi-carf.md",
         ):
-            link = f"[references/{name}](references/{name})"
-            with self.subTest(reference=name):
-                self.assertIn(link, text)
+            target = f"](references/{rel})"
+            with self.subTest(reference=rel):
+                self.assertIn(target, text)
+                self.assertTrue((SKILL / "references" / rel).is_file())
+
+    def test_reference_tree_is_split_by_jurisdiction(self):
+        root = SKILL / "references"
+        self.assertEqual([p.name for p in root.iterdir() if p.is_file()], [])
+        self.assertTrue((root / "cn").is_dir())
+        self.assertTrue((root / "hk").is_dir())
+        self.assertEqual(
+            sorted(p.name for p in (root / "hk").glob("*.md")),
+            [
+                "corporate-crs-aeoi-carf.md",
+                "fsie-regime.md",
+                "mainland-hk-dta.md",
+                "profits-tax-and-two-tiered.md",
+                "territorial-source-and-offshore.md",
+            ],
+        )
+        self.assertGreaterEqual(len(list((root / "cn").glob("*.md"))), 11)
 
     def test_skill_documents_customer_self_check_without_professional_approval_gate(self):
         text = (SKILL / "SKILL.md").read_text(encoding="utf-8")
-        host = (SKILL / "references" / "host-integrations.md").read_text(
+        host = (SKILL / "references" / "cn" / "host-integrations.md").read_text(
             encoding="utf-8"
         )
 
@@ -473,7 +500,7 @@ class SkillContractTests(unittest.TestCase):
         self.assertNotIn("当前 v0.1 仍只生成内部 Markdown 草稿", text)
 
     def test_canonical_schema_documents_conflicting_alias_gate(self):
-        text = (SKILL / "references" / "canonical-schema.md").read_text(
+        text = (SKILL / "references" / "cn" / "canonical-schema.md").read_text(
             encoding="utf-8"
         )
 
@@ -482,13 +509,13 @@ class SkillContractTests(unittest.TestCase):
 
     def test_skill_documents_deterministic_date_and_period_quality_contract(self):
         skill = (SKILL / "SKILL.md").read_text(encoding="utf-8")
-        schema = (SKILL / "references" / "canonical-schema.md").read_text(
+        schema = (SKILL / "references" / "cn" / "canonical-schema.md").read_text(
             encoding="utf-8"
         )
-        methodology = (SKILL / "references" / "methodology.md").read_text(
+        methodology = (SKILL / "references" / "cn" / "methodology.md").read_text(
             encoding="utf-8"
         )
-        catalog = (SKILL / "references" / "rule-catalog.md").read_text(
+        catalog = (SKILL / "references" / "cn" / "rule-catalog.md").read_text(
             encoding="utf-8"
         )
 
@@ -503,7 +530,7 @@ class SkillContractTests(unittest.TestCase):
 
     def test_skill_documents_csv_input_and_numeric_integrity_gates(self):
         skill = (SKILL / "SKILL.md").read_text(encoding="utf-8")
-        schema = (SKILL / "references" / "canonical-schema.md").read_text(
+        schema = (SKILL / "references" / "cn" / "canonical-schema.md").read_text(
             encoding="utf-8"
         )
 
@@ -522,7 +549,7 @@ class SkillContractTests(unittest.TestCase):
 
     def test_skill_documents_input_entry_and_entertainment_basis_boundaries(self):
         skill = (SKILL / "SKILL.md").read_text(encoding="utf-8")
-        catalog = (SKILL / "references" / "rule-catalog.md").read_text(
+        catalog = (SKILL / "references" / "cn" / "rule-catalog.md").read_text(
             encoding="utf-8"
         )
 
@@ -536,9 +563,9 @@ class SkillContractTests(unittest.TestCase):
     def test_openai_metadata_matches_interface_contract(self):
         expected = (
             'interface:\n'
-            '  display_name: "OpenTaxCheck｜开源税务健康检查"\n'
-            '  short_description: "安全盘点Excel与CSV资料并守住企业税务检查专业复核边界"\n'
-            '  default_prompt: "请使用 $open-tax-check 检查中国企业税务资料：首次对话先运行 case-guide 收集五项基础档案并建案，再按 state.json 推进安全盘点、选表、数据质量与专业复核门槛，不要替客户确认经营事实。"\n'
+            '  display_name: "OpenTaxCheck｜中港对公税务体检"\n'
+            '  short_description: "安全盘点中港企业税务资料并守住对公合规与专业复核边界"\n'
+            '  default_prompt: "请使用 $open-tax-check 盘点中国内地或香港企业税务资料，必要时运行 hk-check，并严格停在选表、数据质量与专业复核门槛。"\n'
         )
         actual = (SKILL / "agents" / "openai.yaml").read_text(encoding="utf-8")
         self.assertEqual(actual, expected)
@@ -560,17 +587,22 @@ class SkillContractTests(unittest.TestCase):
         expected = {
             "SKILL.md",
             "agents/openai.yaml",
-            "references/canonical-schema.md",
-            "references/methodology.md",
-            "references/rule-catalog.md",
-            "references/kb-mount.md",
-            "references/host-integrations.md",
-            "references/model-recommendations.md",
-            "references/tax-packs.md",
-            "references/excel-intake.md",
-            "references/professional-review.md",
-            "references/example-dialogue.md",
-            "references/ocr-and-structured-import.md",
+            "references/cn/canonical-schema.md",
+            "references/cn/methodology.md",
+            "references/cn/rule-catalog.md",
+            "references/cn/host-integrations.md",
+            "references/cn/model-recommendations.md",
+            "references/cn/tax-packs.md",
+            "references/cn/kb-mount.md",
+            "references/hk/profits-tax-and-two-tiered.md",
+            "references/hk/territorial-source-and-offshore.md",
+            "references/hk/fsie-regime.md",
+            "references/hk/mainland-hk-dta.md",
+            "references/hk/corporate-crs-aeoi-carf.md",
+            "references/cn/excel-intake.md",
+            "references/cn/professional-review.md",
+            "references/cn/example-dialogue.md",
+            "references/cn/ocr-and-structured-import.md",
             "scripts/opentaxcheck.py",
         }
         actual = {
@@ -653,9 +685,9 @@ class SkillContractTests(unittest.TestCase):
 
 
     def test_kb_mount_reference_grounds_personal_kb_cites(self):
-        mount = (SKILL / "references" / "kb-mount.md").read_text(encoding="utf-8")
+        mount = (SKILL / "references" / "cn" / "kb-mount.md").read_text(encoding="utf-8")
         skill = (SKILL / "SKILL.md").read_text(encoding="utf-8")
-        self.assertTrue((SKILL / "references" / "kb-mount.md").is_file())
+        self.assertTrue((SKILL / "references" / "cn" / "kb-mount.md").is_file())
         for required in (
             "personal-kb",
             "02-税务",
@@ -665,7 +697,7 @@ class SkillContractTests(unittest.TestCase):
         ):
             with self.subTest(required=required):
                 self.assertIn(required, mount)
-        self.assertIn("[references/kb-mount.md](references/kb-mount.md)", skill)
+        self.assertIn("[references/cn/kb-mount.md](references/cn/kb-mount.md)", skill)
 
 
     def _load_skill_wrapper(self):
@@ -784,6 +816,82 @@ class SkillContractTests(unittest.TestCase):
         status, _ = self._run_wrapper_with_cli(failing_main)
 
         self.assertIsInstance(status, ValueError)
+
+    def test_skill_routes_mainland_hong_kong_and_cross_border_cases(self):
+        skill = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+        for required in (
+            "法域路由（内地 / 香港 / 跨境）",
+            "`cn`",
+            "`hk`",
+            "`cn+hk`",
+            "利得税报税表",
+            "FSIE",
+            "不能从一个实体推断另一个实体",
+            "hk-check --input",
+        ):
+            with self.subTest(required=required):
+                self.assertIn(required, skill)
+
+    def test_skill_hands_personal_tax_questions_to_crs_report_generator(self):
+        skill = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+        boundaries = skill.split("## 边界与转交（个人税务不覆盖）", 1)[1].split(
+            "## 压力请求的固定输出", 1
+        )[0]
+        for required in (
+            "个人港美股券商流水",
+            "FIFO",
+            "香港薪俸税",
+            "个人 CRS 补税",
+            "crs-report-generator",
+            "超出对公税务体检范围",
+        ):
+            with self.subTest(required=required):
+                self.assertIn(required, boundaries)
+        self.assertIn("不替代审计、鉴证、法律意见、税务意见或纳税申报", boundaries)
+
+    def test_skill_documents_hong_kong_check_without_client_facing_keys(self):
+        skill = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+        section = skill.split("## 香港对公体检：`hk-check`", 1)[1].split(
+            "## 中文字段展示：正反例", 1
+        )[0]
+        for required in (
+            "profits_tax",
+            "fsie",
+            "dta",
+            "crs",
+            "两级制",
+            "关连实体",
+            "经济实质",
+            "受益所有人",
+            "RFI",
+            "Passive NFE",
+            "2027-01-01",
+            "只含客户可读中文字段",
+        ):
+            with self.subTest(required=required):
+                self.assertIn(required, section)
+        commands = skill.split("## 命令 × 状态 × 退出码 × 下一步", 1)[1].split(
+            "## 失败处理", 1
+        )[0]
+        self.assertIn("| `hk-check` |", commands)
+
+    def test_hong_kong_engine_exposes_decimal_based_deterministic_modules(self):
+        hk = SKILL.parents[1] / "src" / "open_tax_check" / "hk"
+        for name in (
+            "profits_tax.py",
+            "fsie_checker.py",
+            "dta_crs_checker.py",
+            "models.py",
+            "report.py",
+        ):
+            with self.subTest(module=name):
+                self.assertTrue((hk / name).is_file())
+        source = "".join(
+            path.read_text(encoding="utf-8") for path in hk.glob("*.py")
+        )
+        self.assertIn("Decimal", source)
+        self.assertNotIn("float(", source)
+
 
 
 if __name__ == "__main__":

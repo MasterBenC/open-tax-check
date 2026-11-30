@@ -2,6 +2,21 @@
 
 本文件记录项目的重要变更。格式参考 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)，版本遵循[语义化版本](https://semver.org/spec/v2.0.0.html)。
 
+## [2.0.0] - 2026-11-30
+
+### 新增
+
+- 新增香港对公确定性引擎 `src/open_tax_check/hk/`，仅使用 Python 标准库，金额与比例统一使用 `decimal.Decimal`。
+- 新增利得税两级制、关连实体唯一提名告警、2025/26 一次性宽减、FSIE 收入范围与豁免、中港股息 DTA 预判和企业 CRS 分类。
+- 新增 `hk-check --input <json>` 子命令，输出客户可读的中文结构化 JSON 报告。
+- 新增 `references/hk/` 五份参考文档，覆盖利得税、地域来源、FSIE、中港税收安排和企业 CRS/AEOI/CARF。
+
+### 变更
+
+- 内地参考文档移入 `references/cn/`，Skill 内链接改为完整 GitHub URL，`SKILL.md` 保持 200 行以内的薄控制器。
+- 明确对公边界：个人港美股流水、个人 FIFO、香港薪俸税和个人 CRS 补税转交 `crs-report-generator`。
+- 既有中国内地 API、CLI 子命令、JSON 字段和单元测试保持兼容。
+
 ## [未发布]
 
 ### 经营场景税务风险地图

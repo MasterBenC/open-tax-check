@@ -1,4 +1,9 @@
-include skills/open-tax-check/references/host-integrations.md
+include skills/open-tax-check/references/cn/host-integrations.md
+include skills/open-tax-check/references/hk/profits-tax-and-two-tiered.md
+include skills/open-tax-check/references/hk/territorial-source-and-offshore.md
+include skills/open-tax-check/references/hk/fsie-regime.md
+include skills/open-tax-check/references/hk/mainland-hk-dta.md
+include skills/open-tax-check/references/hk/corporate-crs-aeoi-carf.md
 include scripts/replay_external_providers.py
 include scripts/replay_host_integrations.py
 include scripts/validate_installed_wheel.py

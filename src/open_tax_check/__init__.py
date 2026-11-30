@@ -1,6 +1,7 @@
 """OpenTaxCheck deterministic accounting and tax-health-check core."""
 
-__version__ = "1.2.0"
+__version__ = "2.0.0"
+__version__ = "2.0.0"
 
 from .account_classification import (
     ALLOWED_ACCOUNT_CATEGORIES,
@@ -177,4 +178,21 @@ from .scenario_map import (
     ScenarioDefinition,
     scenario_catalog,
     scenario_catalog_payload,
+)
+from .hk import (
+    CnHkDividendDtaInput,
+    CnHkDividendDtaResult,
+    FsieAssessment,
+    FsieInput,
+    HkCorporateCheckInput,
+    HkEntityCrsInput,
+    HkEntityCrsResult,
+    HkReportError,
+    ProfitsTaxInput,
+    ProfitsTaxResult,
+    assess_cn_hk_dividend_dta,
+    assess_fsie_risk,
+    build_hk_corporate_report,
+    calculate_hk_profits_tax,
+    classify_hk_entity_crs,
 )
