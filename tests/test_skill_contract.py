@@ -453,11 +453,12 @@ class SkillContractTests(unittest.TestCase):
             "cn/canonical-schema.md",
             "cn/methodology.md",
             "cn/rule-catalog.md",
-            "tax-packs.md",
-            "kb-mount.md",
-            "excel-intake.md",
-            "professional-review.md",
-            "example-dialogue.md",
+            "cn/tax-packs.md",
+            "cn/kb-mount.md",
+            "cn/excel-intake.md",
+            "cn/professional-review.md",
+            "cn/example-dialogue.md",
+            "cn/ocr-and-structured-import.md",
             "hk/profits-tax-and-two-tiered.md",
             "hk/territorial-source-and-offshore.md",
             "hk/fsie-regime.md",
@@ -468,6 +469,23 @@ class SkillContractTests(unittest.TestCase):
             with self.subTest(reference=rel):
                 self.assertIn(target, text)
                 self.assertTrue((SKILL / "references" / rel).is_file())
+
+    def test_reference_tree_is_split_by_jurisdiction(self):
+        root = SKILL / "references"
+        self.assertEqual([p.name for p in root.iterdir() if p.is_file()], [])
+        self.assertTrue((root / "cn").is_dir())
+        self.assertTrue((root / "hk").is_dir())
+        self.assertEqual(
+            sorted(p.name for p in (root / "hk").glob("*.md")),
+            [
+                "corporate-crs-aeoi-carf.md",
+                "fsie-regime.md",
+                "mainland-hk-dta.md",
+                "profits-tax-and-two-tiered.md",
+                "territorial-source-and-offshore.md",
+            ],
+        )
+        self.assertGreaterEqual(len(list((root / "cn").glob("*.md"))), 11)
 
     def test_skill_documents_customer_self_check_without_professional_approval_gate(self):
         text = (SKILL / "SKILL.md").read_text(encoding="utf-8")
@@ -574,17 +592,17 @@ class SkillContractTests(unittest.TestCase):
             "references/cn/rule-catalog.md",
             "references/cn/host-integrations.md",
             "references/cn/model-recommendations.md",
-            "references/tax-packs.md",
-            "references/kb-mount.md",
+            "references/cn/tax-packs.md",
+            "references/cn/kb-mount.md",
             "references/hk/profits-tax-and-two-tiered.md",
             "references/hk/territorial-source-and-offshore.md",
             "references/hk/fsie-regime.md",
             "references/hk/mainland-hk-dta.md",
             "references/hk/corporate-crs-aeoi-carf.md",
-            "references/excel-intake.md",
-            "references/professional-review.md",
-            "references/example-dialogue.md",
-            "references/ocr-and-structured-import.md",
+            "references/cn/excel-intake.md",
+            "references/cn/professional-review.md",
+            "references/cn/example-dialogue.md",
+            "references/cn/ocr-and-structured-import.md",
             "scripts/opentaxcheck.py",
         }
         actual = {
@@ -667,9 +685,9 @@ class SkillContractTests(unittest.TestCase):
 
 
     def test_kb_mount_reference_grounds_personal_kb_cites(self):
-        mount = (SKILL / "references" / "kb-mount.md").read_text(encoding="utf-8")
+        mount = (SKILL / "references" / "cn" / "kb-mount.md").read_text(encoding="utf-8")
         skill = (SKILL / "SKILL.md").read_text(encoding="utf-8")
-        self.assertTrue((SKILL / "references" / "kb-mount.md").is_file())
+        self.assertTrue((SKILL / "references" / "cn" / "kb-mount.md").is_file())
         for required in (
             "personal-kb",
             "02-税务",
@@ -679,7 +697,7 @@ class SkillContractTests(unittest.TestCase):
         ):
             with self.subTest(required=required):
                 self.assertIn(required, mount)
-        self.assertIn("[references/kb-mount.md](references/kb-mount.md)", skill)
+        self.assertIn("[references/cn/kb-mount.md](references/cn/kb-mount.md)", skill)
 
 
     def _load_skill_wrapper(self):

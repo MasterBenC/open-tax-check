@@ -19,7 +19,7 @@ description: 用于检查中国内地企业或香港公司的**对公**税务资
 8. 永远不要称代码输出“100% 准确”；结论必须保留来源血缘、期间和限制。
 9. 不得把香港利得税、FSIE、中港税收安排或企业 CRS 结论套用到个人股东、董事或员工；内地报告不得并入香港利得税，香港报告不得混入内地税种计算。
 
-解释内地税种口径、税基、税率或减免前，必须先读 [references/tax-packs.md](references/tax-packs.md)；香港利得税、FSIE、中港税收安排与企业 CRS 口径先读 `references/hk/` 下对应文档。
+解释内地税种口径、税基、税率或减免前，必须先读 [references/cn/tax-packs.md](references/cn/tax-packs.md)；香港利得税、FSIE、中港税收安排与企业 CRS 口径先读 `references/hk/` 下对应文档。
 
 ## 法域路由（内地 / 香港 / 跨境）
 
@@ -68,13 +68,13 @@ python <skill-dir>/scripts/opentaxcheck.py inspect --case <case-dir>
 | `inspect` | `needs_intake_review`（`inspect_processing_error`） | `4` | 检查本次失败，退出码为 `4`，不复用旧输出 |
 | `select-sheet` | `sheet_selection_confirmed` / `needs_sheet_selection`（`hidden_row_exclusion_unavailable`） | `0` / `4` | `0` 再次 `inspect`；`4` 复核后改为 `include`，或停止处理 |
 | `confirm-mapping` | `mapping_confirmed` / `needs_mapping_review` | `0` / `3` | `0` 运行 `run`；`3` 修正映射后重跑 |
-| `run` | `needs_professional_review`（`review_findings`）或 `partial_scope_ready`（`review_coverage`） | `0` | 逐项复核，见 [references/professional-review.md](references/professional-review.md) |
+| `run` | `needs_professional_review`（`review_findings`）或 `partial_scope_ready`（`review_coverage`） | `0` | 逐项复核，见 [references/cn/professional-review.md](references/cn/professional-review.md) |
 | `run` | `needs_mapping_review`（`confirm_field_mapping`） | `3` | 先 `confirm-mapping` |
 | `run` | `blocked_data_quality`（`resolve_data_quality_findings`、`provide_exactly_one_csv_journal`）或 Excel `needs_intake_review` | `4` | 解决日期、关键字段、金额、凭证平衡或输入入口 |
 | `run` | `blocked_processing_error`（`inspect_processing_error`） | `5` | 只看本次运行；`work/processing_error.json` 已安全记录失败 |
 | `hk-check` | 输出中文结构化 JSON 报告（含风险告警与否均为 `0`） | `0` / `4` | `0` 逐项复核利得税、FSIE、DTA 与 CRS 告警；`4` 输入 JSON 缺失、超 5 MB、无法解析或事实组合被引擎拒绝 |
 | `case-*` | `status: failed` + `error_code` | `0` / `4` | 按 `error_code` 修输入或证据，如 `unverified_confirmation_evidence`、`delivery_blocked_data_quality` |
-| `case-status` | `waiting_for_extraction`（`complete_document_extraction`） | `0` / `2` / `3` / `4` / `5` | 按资料形态选 `import-extraction` 或 `extract-document`，见 [references/ocr-and-structured-import.md](references/ocr-and-structured-import.md) |
+| `case-status` | `waiting_for_extraction`（`complete_document_extraction`） | `0` / `2` / `3` / `4` / `5` | 按资料形态选 `import-extraction` 或 `extract-document`，见 [references/cn/ocr-and-structured-import.md](references/cn/ocr-and-structured-import.md) |
 | `tax-health-check` | `completed` | `0` / `3` / `4` | `4` 请求、证据清单或规则包问题；`3` PDF 或证据包写入失败，不得回退 DOCX |
 
 读法：`0` 可复核；`3` 映射待确认；`4` 输入、选表、证据或数据质量阻断；`5` 表示已安全记录处理错误；`2` 命令或依赖问题；`1` 未捕获异常。`inspect` 的 `next_action` 只完成 Excel 输入门槛；`blocked_processing_error` 与退出码 `5` 只属于 `run`，Excel `inspect` 的处理异常一律是 `needs_intake_review` + 退出码 `4`。
@@ -110,7 +110,7 @@ python <skill-dir>/scripts/opentaxcheck.py case-start --case <case-dir> --profil
 python <skill-dir>/scripts/opentaxcheck.py inspect --case <case-dir>
 ```
 
-读取 `state.json` 的 `status` 与 `next_action`，并看 `work/workbook_inventory.json`、`work/coverage_matrix.json`。只有唯一、可见、高置信且 `has_hidden_data` 为 `false` 的候选才可自动选择，其余进入 `needs_sheet_selection`；隐藏工作表不得自动选择。细节见 [references/excel-intake.md](references/excel-intake.md)。
+读取 `state.json` 的 `status` 与 `next_action`，并看 `work/workbook_inventory.json`、`work/coverage_matrix.json`。只有唯一、可见、高置信且 `has_hidden_data` 为 `false` 的候选才可自动选择，其余进入 `needs_sheet_selection`；隐藏工作表不得自动选择。细节见 [references/cn/excel-intake.md](references/cn/excel-intake.md)。
 
 1. 从盘点产物读取真实 `source_id`、`sheet_id` 和候选表头行。
 2. 由复核人决定角色、工作表和全部表头行；隐藏行决定必须是 `include` 或 `exclude`。
@@ -159,13 +159,13 @@ python <skill-dir>/scripts/opentaxcheck.py run --case <case-dir> --ai-mode off
 python <skill-dir>/scripts/opentaxcheck.py tax-health-check --request <request.json> --output-dir <output-dir>
 ```
 
-正式报告只提供中文 PDF，不提供 Word。资料已上传但未提取成功时按 `waiting_for_extraction` → `complete_document_extraction` 处理，命令与产物见 [references/ocr-and-structured-import.md](references/ocr-and-structured-import.md)；已上传但未提取成功的资料不得描述为“未提供”。首次报告可含“待补充资料”“待确认当地政策”“暂时无法判断”，不得把未解决状态改写成“无风险”。
+正式报告只提供中文 PDF，不提供 Word。资料已上传但未提取成功时按 `waiting_for_extraction` → `complete_document_extraction` 处理，命令与产物见 [references/cn/ocr-and-structured-import.md](references/cn/ocr-and-structured-import.md)；已上传但未提取成功的资料不得描述为“未提供”。首次报告可含“待补充资料”“待确认当地政策”“暂时无法判断”，不得把未解决状态改写成“无风险”。
 
-《税务健康检查报告》仅供客户内部自查，不属于涉税鉴证、专业税务意见或纳税申报结论；不以税务专业人员复核、签字或盖章作为生成条件。各税种计算路径、确认要求与未覆盖情形见 [references/tax-packs.md](references/tax-packs.md)。
+《税务健康检查报告》仅供客户内部自查，不属于涉税鉴证、专业税务意见或纳税申报结论；不以税务专业人员复核、签字或盖章作为生成条件。各税种计算路径、确认要求与未覆盖情形见 [references/cn/tax-packs.md](references/cn/tax-packs.md)。
 
 ## 7. 专业复核与交付边界
 
-每条 finding 只在 `review_status` 为 `reviewed`、`report_status` 恰为 `approved`，且 finding 为 `suspected`、`confirmed` 或 `insufficient_data` 时才具备进入客户报告的资格，并只能作为经复核结论进入交付层；该门槛不适用于自助报告，自助报告必须如实保留未解决状态和免责声明。核对维度、review 记录字段与交付前清单见 [references/professional-review.md](references/professional-review.md)。
+每条 finding 只在 `review_status` 为 `reviewed`、`report_status` 恰为 `approved`，且 finding 为 `suspected`、`confirmed` 或 `insufficient_data` 时才具备进入客户报告的资格，并只能作为经复核结论进入交付层；该门槛不适用于自助报告，自助报告必须如实保留未解决状态和免责声明。核对维度、review 记录字段与交付前清单见 [references/cn/professional-review.md](references/cn/professional-review.md)。
 
 ## 香港对公体检：`hk-check`
 
@@ -190,7 +190,7 @@ python <skill-dir>/scripts/opentaxcheck.py hk-check --input <hk-request.json>
 
 ## 参考资料
 
-- 阶段门槛与报告措辞：[references/cn/methodology.md](references/cn/methodology.md)；首次对话示例：[references/example-dialogue.md](references/example-dialogue.md)；法规挂载：[references/kb-mount.md](references/kb-mount.md)，只打开 `personal-kb` 税务目录，不得编造条文。
-- 文档提取、结构化导入与 OCR 命令：[references/ocr-and-structured-import.md](references/ocr-and-structured-import.md)。
-- 输入格式与字段口径：[references/cn/canonical-schema.md](references/cn/canonical-schema.md)；规则目录：[references/cn/rule-catalog.md](references/cn/rule-catalog.md)；税种规则包：[references/tax-packs.md](references/tax-packs.md)；Excel 进入细节：[references/excel-intake.md](references/excel-intake.md)；专业复核：[references/professional-review.md](references/professional-review.md)。
+- 阶段门槛与报告措辞：[references/cn/methodology.md](references/cn/methodology.md)；首次对话示例：[references/cn/example-dialogue.md](references/cn/example-dialogue.md)；法规挂载：[references/cn/kb-mount.md](references/cn/kb-mount.md)，只打开 `personal-kb` 税务目录，不得编造条文。
+- 文档提取、结构化导入与 OCR 命令：[references/cn/ocr-and-structured-import.md](references/cn/ocr-and-structured-import.md)。
+- 输入格式与字段口径：[references/cn/canonical-schema.md](references/cn/canonical-schema.md)；规则目录：[references/cn/rule-catalog.md](references/cn/rule-catalog.md)；税种规则包：[references/cn/tax-packs.md](references/cn/tax-packs.md)；Excel 进入细节：[references/cn/excel-intake.md](references/cn/excel-intake.md)；专业复核：[references/cn/professional-review.md](references/cn/professional-review.md)。
 - 香港五份参考：[利得税](references/hk/profits-tax-and-two-tiered.md)、[地域来源](references/hk/territorial-source-and-offshore.md)、[FSIE](references/hk/fsie-regime.md)、[中港 DTA](references/hk/mainland-hk-dta.md)、[企业 CRS](references/hk/corporate-crs-aeoi-carf.md)。

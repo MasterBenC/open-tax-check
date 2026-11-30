@@ -47,7 +47,7 @@ Excel 映射提案在明确执行 `confirm-mapping` 前始终不生效。未经�
 4. 映射提案必须由复核人确认并绑定来源；随后才可运行标准化、勾稽和规则。
 5. 勾稽通过不表示不存在税务风险；所有 finding 仍须专业复核，且未解析资料会保留在覆盖矩阵中。
 
-命令形状、状态与退出码的完整对照表以 [`skills/open-tax-check/SKILL.md`](skills/open-tax-check/SKILL.md) 为准；Excel 进入细节、税种规则包、逐层核对流程与首次对话示例分别见其 `references/excel-intake.md`、`tax-packs.md`、`professional-review.md`、`example-dialogue.md`，本文不重复。
+命令形状、状态与退出码的完整对照表以 [`skills/open-tax-check/SKILL.md`](skills/open-tax-check/SKILL.md) 为准；Excel 进入细节、税种规则包、逐层核对流程与首次对话示例分别见其 `references/cn/excel-intake.md`、`tax-packs.md`、`professional-review.md`、`example-dialogue.md`，本文不重复。
 
 ### 经营场景税务风险地图（`case-guide/v2`）
 
@@ -344,7 +344,7 @@ AI 智能体应优先使用自身的云端 OCR/视觉能力读取 PDF、图片�
 
 ## 可选知识库挂载（AI 引用）
 
-宿主 AI 在解释法条、部门规章、加计扣除、高新优惠、发票或征管口径时，可按 [`skills/open-tax-check/references/kb-mount.md`](skills/open-tax-check/references/kb-mount.md) 挂载私有库 [MasterBenC/personal-kb](https://github.com/MasterBenC/personal-kb)（尤其是 `02-税务/`；交汇议题可辅以 `03-交汇专题/`）。私库不随本公开仓库分发，确定性计算引擎不依赖该库；未挂载时继续按引擎流程推进，并将法律引用标为 `needs_verification`。
+宿主 AI 在解释法条、部门规章、加计扣除、高新优惠、发票或征管口径时，可按 [`skills/open-tax-check/references/cn/kb-mount.md`](skills/open-tax-check/references/cn/kb-mount.md) 挂载私有库 [MasterBenC/personal-kb](https://github.com/MasterBenC/personal-kb)（尤其是 `02-税务/`；交汇议题可辅以 `03-交汇专题/`）。私库不随本公开仓库分发，确定性计算引擎不依赖该库；未挂载时继续按引擎流程推进，并将法律引用标为 `needs_verification`。
 
 ## 规则覆盖与限制
 
