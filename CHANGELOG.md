@@ -13,7 +13,7 @@
 
 ### 变更
 
-- 内地参考文档移入 `references/cn/`，Skill 内链接改为完整 GitHub URL，`SKILL.md` 保持 200 行以内的薄控制器。
+- 内地参考文档全部移入 `references/cn/`（香港为 `references/hk/`），Skill 内链接同步改为相对路径，`SKILL.md` 保持 200 行以内的薄控制器。
 - 明确对公边界：个人港美股流水、个人 FIFO、香港薪俸税和个人 CRS 补税转交 `crs-report-generator`。
 - 既有中国内地 API、CLI 子命令、JSON 字段和单元测试保持兼容。
 
